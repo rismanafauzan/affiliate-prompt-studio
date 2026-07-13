@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Affiliate Prompt Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">AI PROMO TOOL</p>
+      <h1>Affiliate Prompt Studio</h1>
+      <p class="subtitle">Upload produk, pilih konsep, lalu buat prompt video promosi secara otomatis.</p>
+    </div>
+    <button id="themeBtn" class="icon-btn" aria-label="Ganti tema">☾</button>
+  </header>
+
+  <main class="container">
+    <section class="card upload-card">
+      <div class="section-title">
+        <span class="step">1</span>
+        <div>
+          <h2>Upload Produk</h2>
+          <p>Gunakan foto produk yang jelas dan tidak terpotong.</p>
+        </div>
+      </div>
+
+      <label class="dropzone" id="dropzone" for="productImage">
+        <input type="file" id="productImage" accept="image/*" hidden />
+        <div id="uploadPlaceholder">
+          <div class="upload-icon">＋</div>
+          <strong>Tekan untuk memilih foto</strong>
+          <span>JPG, PNG, atau WEBP</span>
+        </div>
+        <img id="previewImage" alt="Preview produk" hidden />
+      </label>
+
+      <div class="image-actions" id="imageActions" hidden>
+        <button class="secondary-btn" id="replaceBtn">Ganti Foto</button>
+        <button class="danger-btn" id="removeBtn">Hapus</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span class="step">2</span>
+        <div>
+          <h2>Informasi Produk</h2>
+          <p>Isi singkat agar prompt lebih akurat.</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Nama produk
+          <input id="productName" type="text" placeholder="Contoh: Kemeja Batik Pria Premium" />
+        </label>
+
+        <label>
+          Kategori
+          <select id="category">
+            <option value="fashion">Fashion</option>
+            <option value="beauty">Kecantikan</option>
+            <option value="home">Rumah Tangga</option>
+            <option value="food">Makanan & Minuman</option>
+            <option value="gadget">Gadget & Aksesori</option>
+            <option value="other">Lainnya</option>
+          </select>
+        </label>
+
+        <label>
+          Keunggulan utama
+          <input id="benefit" type="text" placeholder="Contoh: bahan adem, motif elegan, jahitan rapi" />
+        </label>
+
+        <label>
+          Target pembeli
+          <input id="audience" type="text" placeholder="Contoh: pria usia 20–40 tahun" />
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span class="step">3</span>
+        <div>
+          <h2>Konsep Video</h2>
+          <p>Pilih gaya yang sesuai dengan produk.</p>
+        </div>
+      </div>
+
+      <div class="concept-grid" id="conceptGrid">
+        <button class="concept active" data-value="ugc">
+          <span>📱</span>
+          <strong>UGC Natural</strong>
+          <small>Terlihat autentik dan cocok untuk affiliate.</small>
+        </button>
+        <button class="concept" data-value="studio">
+          <span>✨</span>
+          <strong>Studio Premium</strong>
+          <small>Visual rapi, elegan, dan berkelas.</small>
+        </button>
+        <button class="concept" data-value="demo">
+          <span>👐</span>
+          <strong>Review Tangan</strong>
+          <small>Fokus pada detail dan fungsi produk.</small>
+        </button>
+        <button class="concept" data-value="lifestyle">
+          <span>🌿</span>
+          <strong>Lifestyle</strong>
+          <small>Produk digunakan dalam situasi nyata.</small>
+        </button>
+      </div>
+
+      <div class="form-grid compact">
+        <label>
+          Durasi
+          <select id="duration">
+            <option value="8">8 detik</option>
+            <option value="10" selected>10 detik</option>
+            <option value="15">15 detik</option>
+            <option value="20">20 detik</option>
+          </select>
+        </label>
+
+        <label>
+          Rasio
+          <select id="ratio">
+            <option value="9:16" selected>9:16 Vertikal</option>
+            <option value="1:1">1:1 Kotak</option>
+            <option value="16:9">16:9 Horizontal</option>
+          </select>
+        </label>
+
+        <label>
+          Talent
+          <select id="talent">
+            <option value="wanita muda">Wanita muda</option>
+            <option value="pria muda">Pria muda</option>
+            <option value="tanpa talent">Tanpa talent</option>
+            <option value="tangan saja">Tangan saja</option>
+          </select>
+        </label>
+
+        <label>
+          Voice over
+          <select id="voice">
+            <option value="wanita ramah">Wanita ramah</option>
+            <option value="pria energik">Pria energik</option>
+            <option value="tanpa voice over">Tanpa voice over</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="toggle-row">
+        <input id="keepProduct" type="checkbox" checked />
+        <span>Jaga produk tetap identik dengan foto referensi</span>
+      </label>
+    </section>
+
+    <section class="card recommendation-card">
+      <div class="section-title">
+        <span class="step">4</span>
+        <div>
+          <h2>Rekomendasi Tampilan</h2>
+          <p>Rekomendasi dibuat dari kategori dan konsep yang dipilih.</p>
+        </div>
+      </div>
+      <div id="recommendation" class="recommendation-box">
+        Lengkapi informasi produk, lalu tekan tombol “Buat Prompt”.
+      </div>
+    </section>
+
+    <section class="card output-card">
+      <div class="section-title">
+        <span class="step">5</span>
+        <div>
+          <h2>Prompt Video</h2>
+          <p>Siap digunakan pada Gemini, Veo, atau AI video lain.</p>
+        </div>
+      </div>
+
+      <textarea id="promptOutput" rows="16" placeholder="Prompt akan muncul di sini..." readonly></textarea>
+
+      <div class="button-row">
+        <button id="generateBtn" class="primary-btn">Buat Prompt</button>
+        <button id="copyBtn" class="secondary-btn" disabled>Salin Prompt</button>
+        <button id="downloadBtn" class="secondary-btn" disabled>Unduh TXT</button>
+      </div>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Affiliate Prompt Studio • Frontend-only • Data tidak dikirim ke server</p>
+  </footer>
+
+  <canvas id="colorCanvas" width="50" height="50" hidden></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
